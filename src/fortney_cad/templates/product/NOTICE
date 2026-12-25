@@ -1,0 +1,21 @@
+<!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
+__NAME__
+Copyright (c) __YEAR__ Fortney Manufacturing LLC
+
+This repository is a mixed-license project. The summary below is not a substitute for the
+license texts; see LICENSE, LICENSES/ and THIRD_PARTY_NOTICES.md.
+
+First-party material (owned or controlled by Fortney Manufacturing LLC):
+  - Hardware designs and CAD outputs - exports/ (STEP, STL, metrics), and the geometry
+    source that defines the hardware (src/__PACKAGE__/model.py, src/__PACKAGE__/params.py):
+        CERN-OHL-S-2.0  (LICENSE, LICENSES/CERN-OHL-S-2.0.txt)
+  - Python software - src/__PACKAGE__/export.py and other scripts, tests/ and workflows:
+        GPL-3.0-only    (LICENSES/GPL-3.0-only.txt)
+  - Documentation - README.md, this file and the other policy documents:
+        CC-BY-SA-4.0    (LICENSES/CC-BY-SA-4.0.txt)
+  - Names, logos and brand assets:
+        All rights reserved
+
+Third-party tools and dependencies (fortney-cad, build123d, OCP/OpenCascade, numpy,
+pytest and others) are consumed as tools and are not bundled or relicensed here. See
+THIRD_PARTY_NOTICES.md.

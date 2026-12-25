@@ -1,0 +1,21 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "__SLUG__"
+version = "0.1.0"
+description = "__NAME__ parametric product CAD"
+requires-python = ">=3.11"
+dependencies = [
+  "fortney-cad @ git+https://github.com/FortneyManufacturingLLC/fortney-cad@__FORTNEY_CAD_REF__",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/__PACKAGE__"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

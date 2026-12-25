@@ -1,0 +1,32 @@
+<!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
+<!-- SPDX-FileCopyrightText: 2026 Fortney Manufacturing LLC -->
+# FortneyMFG CAD Toolkit notices
+
+`Copyright (c) 2026 Fortney Manufacturing LLC`
+
+This repository is a mixed-license project:
+
+- Python package, tests, workflows and scaffold template source (`src/`, `tests/`,
+  `.github/workflows/`): **GPL-3.0-only** (`LICENSE`, `LICENSES/GPL-3.0-only.txt`).
+- Documentation (`README.md`, this file): **CC-BY-SA-4.0**
+  (`LICENSES/CC-BY-SA-4.0.txt`).
+
+The `StepBuilder` writer originated in Fortney Manufacturing LLC's own product
+repositories (CM5 AIO V1 mechanical generator, CRSF/ELRS Receiver Bay) and is shared here
+under the same GPL-3.0-only terms.
+
+Product repositories generated from `src/fortney_cad/templates/product/` are separate
+works: they carry their own `LICENSE`, `LICENSES/` and `NOTICE` stating their mixed
+license (CERN-OHL-S-2.0 for hardware/CAD outputs and geometry, GPL-3.0-only for Python
+software, CC-BY-SA-4.0 for documentation).
+
+Third-party tools and dependencies are used but not redistributed or relicensed by the
+first-party licenses above:
+
+| Component | Use | Terms |
+|---|---|---|
+| [build123d](https://github.com/gumyr/build123d) | CAD modelling API | Apache-2.0 |
+| OpenCascade (OCP / OCCT) | Geometry kernel and STEP/XCAF writer | LGPL-2.1 with OCCT exception |
+| numpy | Arrays and math (via build123d) | BSD-3-Clause |
+| [uv](https://docs.astral.sh/uv/) | Dependency resolution and lockfile | Apache-2.0 / MIT |
+| pytest | Tests | MIT |

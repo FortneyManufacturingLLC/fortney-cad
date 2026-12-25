@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (c) __YEAR__ Fortney Manufacturing LLC
+name: CAD
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  cad:
+    uses: FortneyManufacturingLLC/fortney-cad/.github/workflows/cad-ci.yml@__FORTNEY_CAD_REF__
+    with:
+      build-command: uv run python -m __PACKAGE__.export
