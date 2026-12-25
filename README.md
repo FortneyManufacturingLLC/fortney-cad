@@ -112,6 +112,7 @@ If a file would be useful in a second product, it belongs here instead.
 | Product | Consumption |
 |---|---|
 | [CRSF / ELRS Receiver Bay](https://github.com/FortneyManufacturingLLC/CRSF-ELRS-Receiver-Bay) | `StepBuilder` for coloured receiver/header STEP bodies |
+| [Click Stop Rimfire Ammo Boxes](https://github.com/FortneyManufacturingLLC/click-stop-rimfire-ammo-boxes) | Private product repo: `export_step` deterministic STEP exports, `shape_metrics` and the reusable CAD CI (`v0.1.2`) |
 
 ## Licensing
 
