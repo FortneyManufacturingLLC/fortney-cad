@@ -9,7 +9,7 @@ from .export import export_step
 from .metrics import shape_metrics
 from .step_builder import StepBuilder, expand_step_face_colors
 
-__version__ = "0.1.1"
+__version__ = "0.1.2"
 
 __all__ = [
     "StepBuilder",

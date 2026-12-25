@@ -37,3 +37,30 @@ def test_export_step_omits_pcurves_by_default(tmp_path):
     assert len(default.read_text(encoding="utf-8").splitlines()) < len(
         with_pcurves.read_text(encoding="utf-8").splitlines()
     )
+
+
+def test_export_step_rounds_reals_to_eleven_significant_digits(tmp_path):
+    from fortney_cad.export import _normalise_reals
+
+    assert _normalise_reals("#1 = CARTESIAN_POINT('',(164.3281314741,96.693448092892,34.677));") == (
+        "#1 = CARTESIAN_POINT('',(164.32813147,96.693448093,34.677));"
+    )
+    # Values inside quoted strings are left untouched.
+    assert _normalise_reals("#2 = NAME('Open CASCADE STEP processor 8.0');") == (
+        "#2 = NAME('Open CASCADE STEP processor 8.0');"
+    )
+    # Exponents keep a decimal point and signed two-digit exponent.
+    assert _normalise_reals("#3 = UNCERTAINTY_MEASURE_WITH_UNIT(1.0E-07,#4);") == (
+        "#3 = UNCERTAINTY_MEASURE_WITH_UNIT(1.E-07,#4);"
+    )
+    assert _normalise_reals("#5 = EDGE_CURVE('',#12,#13,#14,.T.);") == (
+        "#5 = EDGE_CURVE('',#12,#13,#14,.T.);"
+    )
+
+
+def test_export_step_is_byte_stable_against_last_digit_jitter(tmp_path):
+    from fortney_cad.export import _normalise_reals
+
+    windows = "#1 = CARTESIAN_POINT('',(164.3281314741,96.693448092892,34.677));"
+    linux = "#1 = CARTESIAN_POINT('',(164.3281314741,96.693448092891,34.677));"
+    assert _normalise_reals(windows) == _normalise_reals(linux)

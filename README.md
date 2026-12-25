@@ -16,7 +16,7 @@ product repositories consume it at a pinned tag and never copy geometry helpers.
 | Piece | Where | Purpose |
 |---|---|---|
 | Coloured STEP writer | `src/fortney_cad/step_builder.py` | `StepBuilder`: queue coloured primitives/solids, write a STEP with per-face XCAF colours that KiCad's 3D importer and GLB exporter read |
-| Deterministic STEP export | `src/fortney_cad/export.py` | `export_step`: `build123d.export_step` with a normalised `FILE_NAME` timestamp and pcurves omitted (both are needed for byte-reproducible STEP files across Windows and Linux runners) |
+| Deterministic STEP export | `src/fortney_cad/export.py` | `export_step`: `build123d.export_step` with a normalised `FILE_NAME` timestamp, pcurves omitted and real literals rounded to 11 significant digits (needed for byte-reproducible STEP files across Windows and Linux runners) |
 | Shape metrics | `src/fortney_cad/metrics.py` | `shape_metrics`: volume, bounding box/size, solid count and optional mass for tests and export manifests |
 | Product scaffold | `src/fortney_cad/scaffold.py`, `src/fortney_cad/templates/product/` | `fortney-cad-new` creates a new product repository from the standard template |
 | Reusable CI workflow | `.github/workflows/cad-ci.yml` | Locks deps, runs product tests, regenerates exports and fails if committed exports are stale |
@@ -100,7 +100,8 @@ If a file would be useful in a second product, it belongs here instead.
 
 - Units are millimetres; STEP is the exchange format and is written with
   `fortney_cad.export_step` for byte-reproducible output (normalised timestamp, no
-  pcurves). Pass `write_pcurves=True` only when a consumer explicitly needs pcurves.
+  pcurves, 11-significant-digit reals). Pass `write_pcurves=True` only when a consumer
+  explicitly needs pcurves.
 - `StepBuilder` accumulates solids in the model frame used by the hardware repos:
   +X right, +Y up the board/forward, +Z out of the board (height above the PCB).
 - Pin `build123d==0.13.0` via this toolkit's dependency and lockfile; bump it here, never
