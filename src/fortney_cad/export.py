@@ -14,16 +14,22 @@ _FIXED_STEP_TIMESTAMP = "1970-01-01T00:00:00"
 _FILE_NAME_RE = re.compile(r"(FILE_NAME\(\s*'[^']*'\s*,\s*')([^']*)(')")
 
 
-def export_step(shape, path: str | Path) -> Path:
+def export_step(shape, path: str | Path, *, write_pcurves: bool = False) -> Path:
     """Write ``shape`` as STEP with a normalised timestamp; return the output path.
 
     Use this instead of ``build123d.export_step`` for files that are committed to a
     product repository: the reusable CAD CI workflow regenerates the exports and fails
     when the bytes differ from what is committed.
+
+    Parameter-space curves (pcurves) are omitted by default.  They are optional in
+    STEP AP214 and recomputing them produces last-digit floating-point differences
+    between operating systems, which would break byte-level drift checks when a
+    Windows-authored commit is verified on a Linux runner.  Pass
+    ``write_pcurves=True`` if a downstream consumer needs them.
     """
     out = Path(path)
     out.parent.mkdir(parents=True, exist_ok=True)
-    _bd_export_step(shape, str(out))
+    _bd_export_step(shape, str(out), write_pcurves=write_pcurves)
     text = out.read_text(encoding="utf-8")
     text, count = _FILE_NAME_RE.subn(rf"\g<1>{_FIXED_STEP_TIMESTAMP}\g<3>", text, count=1)
     if count != 1:

@@ -24,3 +24,16 @@ def test_export_step_is_byte_reproducible(tmp_path):
 
     imported = import_step(str(first))
     assert sum(float(s.volume) for s in imported.solids()) == pytest.approx(1000.0)
+
+
+def test_export_step_omits_pcurves_by_default(tmp_path):
+    part = Box(10, 20, 5)
+
+    default = export_step(part, tmp_path / "default.step")
+    with_pcurves = export_step(part, tmp_path / "pcurves.step", write_pcurves=True)
+
+    assert "PCURVE" not in default.read_text(encoding="utf-8")
+    assert "PCURVE" in with_pcurves.read_text(encoding="utf-8")
+    assert len(default.read_text(encoding="utf-8").splitlines()) < len(
+        with_pcurves.read_text(encoding="utf-8").splitlines()
+    )
