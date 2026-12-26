@@ -27,6 +27,10 @@ on:
         required: false
         default: "exports"
         type: string
+    secrets:
+      deploy_key:
+        description: Optional read-only SSH deploy key for private git dependencies (git+https GitHub URLs are rewritten to SSH)
+        required: false
 
 permissions:
   contents: read
@@ -37,6 +41,18 @@ jobs:
     steps:
       - name: Check out product repository
         uses: actions/checkout@v7
+
+      - name: Configure private git dependency access
+        if: ${{ secrets.deploy_key != '' }}
+        env:
+          DEPLOY_KEY: ${{ secrets.deploy_key }}
+        run: |
+          install -m 700 -d "$HOME/.ssh"
+          printf '%s\n' "$DEPLOY_KEY" > "$HOME/.ssh/cad_deploy_key"
+          chmod 600 "$HOME/.ssh/cad_deploy_key"
+          ssh-keyscan -t ed25519 github.com >> "$HOME/.ssh/known_hosts" 2>/dev/null
+          git config --global url."ssh://git@github.com/".insteadOf "https://github.com/"
+          echo "GIT_SSH_COMMAND=ssh -i $HOME/.ssh/cad_deploy_key -o IdentitiesOnly=yes" >> "$GITHUB_ENV"
 
       - name: Set up Python
         uses: actions/setup-python@v7

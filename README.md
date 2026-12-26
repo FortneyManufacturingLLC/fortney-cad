@@ -46,7 +46,7 @@ permissions:
   contents: read
 jobs:
   cad:
-    uses: FortneyManufacturingLLC/fortney-cad/.github/workflows/cad-ci.yml@v0.1.0
+    uses: FortneyManufacturingLLC/fortney-cad/.github/workflows/cad-ci.yml@v0.1.3
     with:
       build-command: uv run python -m my_product.export
 ```
@@ -66,6 +66,28 @@ development; tag refs are the stable consumption points (track `main` only durin
 The workflow expects a committed `uv.lock` (`uv sync --frozen`). The drift step fails with
 the list of changed/new files in `export-paths`; run the build command locally and commit
 the result.
+
+### Private git dependencies
+
+If a product depends on another private repository (for example the
+`fortney-click-stop-box` geometry engine), add a read-only SSH **deploy key** to that
+dependency repository and store the matching private key as an Actions secret in the
+product repository, then pass it to the reusable workflow:
+
+```yaml
+jobs:
+  cad:
+    uses: FortneyManufacturingLLC/fortney-cad/.github/workflows/cad-ci.yml@v0.1.3
+    secrets:
+      deploy_key: ${{ secrets.CAD_DEPLOY_KEY }}
+    with:
+      build-command: uv run python -m my_product.export
+```
+
+The workflow writes the key to a private file, trusts GitHub's SSH host key and rewrites
+`https://github.com/` git URLs to SSH for the run, so `uv sync --frozen` can fetch private
+`git+https` pins without exposing a personal access token. Omit `secrets:` when all
+dependencies are public.
 
 ## Creating a new product repository
 
@@ -112,7 +134,7 @@ If a file would be useful in a second product, it belongs here instead.
 | Product | Consumption |
 |---|---|
 | [CRSF / ELRS Receiver Bay](https://github.com/FortneyManufacturingLLC/CRSF-ELRS-Receiver-Bay) | `StepBuilder` for coloured receiver/header STEP bodies |
-| [Click Stop Rimfire Ammo Boxes](https://github.com/FortneyManufacturingLLC/click-stop-rimfire-ammo-boxes) | Private product repo: `export_step` deterministic STEP exports, `shape_metrics` and the reusable CAD CI (`v0.1.2`) |
+| [Click Stop Rimfire Ammo Boxes](https://github.com/FortneyManufacturingLLC/click-stop-rimfire-ammo-boxes) | Private product repo: `export_step` deterministic STEP exports, `shape_metrics` and the reusable CAD CI (`v0.1.3`) |
 
 ## Licensing
 

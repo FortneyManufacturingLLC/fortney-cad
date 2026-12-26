@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "fortney-cad"
-version = "0.1.2"
+version = "0.1.3"
 description = "Shared build123d CAD toolkit for Fortney Manufacturing LLC product repositories"
 readme = "README.md"
 requires-python = ">=3.11"
