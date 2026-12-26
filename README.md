@@ -46,7 +46,7 @@ permissions:
   contents: read
 jobs:
   cad:
-    uses: FortneyManufacturingLLC/fortney-cad/.github/workflows/cad-ci.yml@v0.1.3
+    uses: FortneyManufacturingLLC/fortney-cad/.github/workflows/cad-ci.yml@v0.1.4
     with:
       build-command: uv run python -m my_product.export
 ```
@@ -77,7 +77,7 @@ product repository, then pass it to the reusable workflow:
 ```yaml
 jobs:
   cad:
-    uses: FortneyManufacturingLLC/fortney-cad/.github/workflows/cad-ci.yml@v0.1.3
+    uses: FortneyManufacturingLLC/fortney-cad/.github/workflows/cad-ci.yml@v0.1.4
     secrets:
       deploy_key: ${{ secrets.CAD_DEPLOY_KEY }}
     with:
@@ -134,7 +134,7 @@ If a file would be useful in a second product, it belongs here instead.
 | Product | Consumption |
 |---|---|
 | [CRSF / ELRS Receiver Bay](https://github.com/FortneyManufacturingLLC/CRSF-ELRS-Receiver-Bay) | `StepBuilder` for coloured receiver/header STEP bodies |
-| [Click Stop Rimfire Ammo Boxes](https://github.com/FortneyManufacturingLLC/click-stop-rimfire-ammo-boxes) | Private product repo: `export_step` deterministic STEP exports, `shape_metrics` and the reusable CAD CI (`v0.1.3`) |
+| [Click Stop Rimfire Ammo Boxes](https://github.com/FortneyManufacturingLLC/click-stop-rimfire-ammo-boxes) | Private product repo: `export_step` deterministic STEP exports, `shape_metrics` and the reusable CAD CI (`v0.1.4`) |
 
 ## Licensing
 

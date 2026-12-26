@@ -38,14 +38,16 @@ permissions:
 jobs:
   cad:
     runs-on: ubuntu-latest
+    env:
+      CAD_DEPLOY_KEY: ${{ secrets.deploy_key }}
     steps:
       - name: Check out product repository
         uses: actions/checkout@v7
 
       - name: Configure private git dependency access
-        if: ${{ secrets.deploy_key != '' }}
+        if: ${{ env.CAD_DEPLOY_KEY != '' }}
         env:
-          DEPLOY_KEY: ${{ secrets.deploy_key }}
+          DEPLOY_KEY: ${{ env.CAD_DEPLOY_KEY }}
         run: |
           install -m 700 -d "$HOME/.ssh"
           printf '%s\n' "$DEPLOY_KEY" > "$HOME/.ssh/cad_deploy_key"
